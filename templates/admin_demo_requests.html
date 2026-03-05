@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Admin Demo • Requests{% endblock %}
+{% block content %}
+<h2>All Requests (Demo)</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th><th>User</th><th>Book</th><th>Status</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['id'] }}</td>
+      <td>{{ r['user_name'] }}</td>
+      <td>{{ r['title'] }}</td>
+      <td>{{ r['status'] }}</td>
+      <td style="display:flex; gap:8px;">
+        <a class="btn small" href="{{ url_for('admin_demo', action='approve', req_id=r['id'], token=token) }}">Approve</a>
+        <a class="btn small" href="{{ url_for('admin_demo', action='issue', req_id=r['id'], token=token) }}">Issue</a>
+        <a class="btn small" href="{{ url_for('admin_demo', action='reject', req_id=r['id'], token=token) }}">Reject</a>
+        <a class="btn small" href="{{ url_for('admin_demo', action='return', req_id=r['id'], token=token) }}">Return</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

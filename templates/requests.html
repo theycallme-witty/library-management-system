@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My Requests • Library{% endblock %}
+{% block content %}
+<h2>My Requests</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Book</th>
+      <th>Author</th>
+      <th>ISBN</th>
+      <th>Status</th>
+      <th>Requested At</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['id'] }}</td>
+      <td>{{ r['title'] }}</td>
+      <td>{{ r['author'] }}</td>
+      <td>{{ r['isbn'] }}</td>
+      <td><span class="badge">{{ r['status'] }}</span></td>
+      <td>{{ r['requested_at'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="muted">
+<code>/admin-demo/approve/&lt;request_id&gt;/demo123</code> or
+<code>/admin-demo/issue/&lt;request_id&gt;/demo123</code> etc.
+</p>
+{% endblock %}

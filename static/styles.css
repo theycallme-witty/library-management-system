@@ -1,0 +1,103 @@
+:root{
+  --bg:#0b1020; --card:#121733; --ink:#e8ecff; --muted:#aab3e6; --accent:#7aa2ff; --ok:#49d19e; --warn:#ffcc66; --bad:#ff6b6b;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;line-height:1.4}
+.container{max-width:1000px;margin:0 auto;padding:16px;text-align: center;}
+.nav{position: relative;background-size: cover;background-position: center;border-bottom: 1px solid rgba(255, 255, 255, 0.1); background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794');}
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+}
+
+.nav .container {
+  position: relative;
+  z-index: 2; /* make sure text is above the overlay */
+}
+.nav .brand{font-weight:700;color:var(--ink);text-decoration:double; text-align: center;}
+.nav .links a{margin-left:12px;color:var(--muted);text-decoration:none;}
+.nav .links a:hover{color:var(--ink)}
+.hero{padding:40px 0}
+.cta-row .btn{margin-right:12px}
+.form{display:grid;gap:12px;max-width:420px}
+input,button{font:inherit}
+input{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--card);color:var(--ink)}
+.btn{padding:10px 14px;border:none;border-radius:12px;background:var(--accent);color:#081024;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.outline{background:transparent;border:1px solid var(--accent);color:var(--ink)}
+.btn.small{padding:6px 10px;border-radius:8px}
+.flashes{margin:12px 0;display:grid;gap:8px}
+.flash{padding:10px;border-radius:10px;background:var(--card)}
+.flash.success{border-left:6px solid var(--ok)}
+.flash.warning{border-left:6px solid var(--warn)}
+.flash.danger{border-left:6px solid var(--bad)}
+.table{width:100%;border-collapse:collapse;margin-top:12px;background:var(--card);border-radius:12px;overflow:hidden}
+.table th,.table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.table th{background:rgba(255,255,255,.03)}
+.badge{padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.1)}
+.footer{border-top:1px solid rgba(255,255,255,.08);margin-top:320px; text-align: center;}
+.muted{color:var(--muted);font-size:.9em}
+.search{display:flex;gap:10px;align-items:center;margin:12px 0}
+/* === Auth page layout === */
+.auth-page {
+  min-height: 100vh;
+  background-image: url('/static/library-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  background: rgba(18, 23, 51, 0.92);  /* translucent dark card */
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: #e8ecff;
+  backdrop-filter: blur(6px);
+}
+
+.auth-card h2 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.auth-card .form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.auth-card label {
+  text-align: left;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.auth-card input {
+  width: 100%;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  padding: 10px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.auth-card .btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.auth-page {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.366), rgba(0, 0, 0, 0.629)),
+    url('/static/library-bg.jpg');
+}

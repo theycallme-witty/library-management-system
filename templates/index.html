@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Welcome • Library{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to your Library</h1>
+  <p>Search books, place issue requests, and track your request status.</p>
+  <div class="cta-row">
+    <a class="btn" href="{{ url_for('signup') }}">Create an account</a>
+    <a class="btn outline" href="{{ url_for('login') }}">Log in</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard • Library{% endblock %}
+{% block content %}
+<h2>Hello, {{ user['name'] }}!</h2>
+<form method="get" class="search">
+  <input type="text" name="q" placeholder="Search by title, author or ISBN" value="{{ q }}">
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>ISBN</th>
+      <th>Available</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td>{{ b['title'] }}</td>
+      <td>{{ b['author'] }}</td>
+      <td>{{ b['isbn'] }}</td>
+      <td>{{ b['copies_available'] }} / {{ b['copies_total'] }}</td>
+      <td>
+        <form method="post" action="{{ url_for('request_book', book_id=b['id']) }}">
+          <button class="btn small" type="submit" {% if b['copies_available'] == 0 %}disabled{% endif %}>Request</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
